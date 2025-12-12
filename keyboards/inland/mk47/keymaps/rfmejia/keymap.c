@@ -28,13 +28,13 @@ enum layers {
 
 // Home row mod tap keys (GACS)
 #define XT_A LT(_SYM, KC_A)
-#define XT_R LALT_T(KC_R)
-#define XT_S LCTL_T(KC_S)
-#define XT_T LSFT_T(KC_T)
-#define XT_N RSFT_T(KC_N)
-#define XT_E RCTL_T(KC_E)
-#define XT_I LALT_T(KC_I)
-#define XT_O LT(_SYM, KC_O)
+#define XT_S LALT_T(KC_S)
+#define XT_D LCTL_T(KC_D)
+#define XT_F LSFT_T(KC_F)
+#define XT_J RSFT_T(KC_J)
+#define XT_K RCTL_T(KC_K)
+#define XT_L LALT_T(KC_L)
+#define XT_SCLN LT(_SYM, KC_SCLN)
 
 // Home row mod tap keys for _NUM
 #define XT_2 LALT_T(KC_2)
@@ -45,10 +45,9 @@ enum layers {
 #define XT_9 LALT_T(KC_9)
 
 // Home row mods tap keys for _NAV
-#define XT_TAB  LGUI_T(KC_TAB)
-#define XT_PGDN LSFT_T(KC_PGDN)
-#define XT_PGUP LCTL_T(KC_PGUP)
-#define XT_END  LALT_T(KC_END)
+#define XT_DOWN LSFT_T(KC_DOWN)
+#define XT_UP   LCTL_T(KC_UP)
+#define XT_RGHT LALT_T(KC_RGHT)
 
 // GUI-ed numbers (to jump i3 workspaces, etc.)
 #define LGUI_1 LGUI(KC_1)
@@ -81,8 +80,8 @@ enum layers {
 #define TAB_GUI LGUI(KC_TAB)
 
 // Layer tap keys
-#define XT_D    LT(_NAV, KC_D)
-#define XT_H    LT(_TAB, KC_H)
+#define XT_V    LT(_NAV, KC_V)
+#define XT_M    LT(_TAB, KC_M)
 #define XT_Z    LGUI_T(KC_Z)
 #define XT_SLSH RGUI_T(KC_SLSH)
 #define XT_SPC  LT(_NUM, KC_SPC)
@@ -128,10 +127,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_DEF] =  LAYOUT(
-KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    RGB_TOG, RGB_M_P, KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN,
-XT_A,    XT_R,    XT_S,    XT_T,    KC_G,    RGB_HUI, XXXXXXX, KC_M,    XT_N,    XT_E,    XT_I,    XT_O,
-XT_Z,    KC_X,    KC_C,    XT_D,    KC_V,    XXXXXXX, XXXXXXX, KC_K,    XT_H,    KC_COMM, KC_DOT,  XT_SLSH,
-XXXXXXX, XXXXXXX, XXXXXXX, XT_ENT,  XT_BSPC,     RGB_MOD,      XT_SPC,  XT_ESC,  XXXXXXX, XXXXXXX, XXXXXXX
+KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    UG_PREV, UG_NEXT, KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,
+XT_A,    XT_S,    XT_D,    XT_F,    KC_G,    UG_HUED, UG_HUEU, KC_H,    XT_J,    XT_K,    XT_L,    XT_SCLN,
+XT_Z,    KC_X,    KC_C,    XT_V,    KC_B,    UG_SPDD, UG_SPDU, KC_N,    XT_M,    KC_COMM, KC_DOT,  XT_SLSH,
+XXXXXXX, XXXXXXX, XXXXXXX, XT_ENT,  XT_BSPC,     UG_TOGG,      XT_SPC,  XT_ESC,  XXXXXXX, XXXXXXX, XXXXXXX
 ),
 
 [_NUM] = LAYOUT(
@@ -149,9 +148,9 @@ XXXXXXX, XXXXXXX, XXXXXXX, TO_DEF,  _______,     XXXXXXX,      _______, TO_DEF, 
 ),
 
 [_NAV] = LAYOUT(
-XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_DOWN, KC_RGHT, XXXXXXX, KC_INS,  KC_DEL,
-KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_HOME, XT_PGDN, XT_PGUP, XT_END,  XXXXXXX,
-KC_LGUI, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_UP,   KC_LEFT, XXXXXXX, XXXXXXX, KC_RGUI,
+XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_END,  KC_HOME, KC_INS,  KC_DEL,
+KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_LEFT, XT_DOWN, XT_UP,   XT_RGHT, XXXXXXX,
+KC_LGUI, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PGDN, KC_PGUP, XXXXXXX, KC_RGUI,
 XXXXXXX, XXXXXXX, XXXXXXX, TO_DEF,  _______,     XXXXXXX,      _______, TO_DEF,  XXXXXXX, XXXXXXX, XXXXXXX
 ),
 
